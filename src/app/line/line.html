@@ -1,0 +1,288 @@
+<div class="spine" aria-hidden="true"><i [style.height.%]="progress()"></i><b [style.top.%]="progress()"></b></div>
+
+<!-- NAV -->
+<nav id="nav" [class.solid]="scrolled()">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="The Line — home"><strong>THE LINE</strong><span>A Terminus Project</span></a>
+    <div class="links" id="links" [class.open]="menuOpen()">
+      <a href="#why">The Project</a>
+      <a href="#residences">Residences</a>
+      <a href="#duplex">Duplex</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#location">Location</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#enquire" class="btn">Book a Site Visit</a>
+      <button class="burger" id="burger" aria-label="Menu" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="line/terminues_line_banner-1500.webp" alt="" width="1500" height="851" fetchpriority="high" decoding="async">
+  </div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow rv">Kokapet · Narsingi · Hyderabad</div>
+    <h1 class="rv d1"><span class="the">the</span>LINE</h1>
+    <p class="tag rv d2">Live where the city is headed next.</p>
+    <div class="hero-actions rv d3">
+      <a href="#enquire" class="btn solid">Download Brochure
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg></a>
+      <a href="#residences" class="btn">Explore Residences</a>
+    </div>
+    <div class="hero-stats rv d3">
+      <div><strong data-count="5.58" data-dec="2">0</strong><span>Acres</span></div>
+      <div><strong data-count="33">0</strong><span>Floors</span></div>
+      <div><strong data-count="1181">0</strong><span>Residences</span></div>
+      <div><strong><span data-count="55">0</span>K</strong><span>Sq.ft amenities</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Duplex Living</span><span>2 Minutes from ORR</span><span>Two Sky-High Towers</span><span>Vastu-Compliant Homes</span><span>55,000 sq.ft Clubhouse</span><span>Reside at the Pulse of New Hyderabad</span>
+  <span>Duplex Living</span><span>2 Minutes from ORR</span><span>Two Sky-High Towers</span><span>Vastu-Compliant Homes</span><span>55,000 sq.ft Clubhouse</span><span>Reside at the Pulse of New Hyderabad</span>
+</div></div>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap grid">
+    <div class="frame rv" aria-label="Architectural impression">
+      <img src="line/tower_image.png" alt="" width="1500" height="851" fetchpriority="high" decoding="async">
+    </div>
+    <div>
+      <div class="eyebrow rv">Why The Line</div>
+      <h2 class="rv d1">More than an address. <em>A way of living.</em></h2>
+      <p class="lead rv d2">Two slender towers rise 33 floors above Kokapet — designed so every home catches light, air and the skyline. The Line puts you at the centre of West Hyderabad's growth story, with the calm of a private, gated community.</p>
+      <div class="pillars rv d3">
+        <div class="pillar"><b>01</b><div><h4>Infrastructure</h4><p>Built on a 5.58-acre parcel with wide internal roads, landscaped decks and a 55,000 sq.ft clubhouse.</p></div></div>
+        <div class="pillar"><b>02</b><div><h4>Connectivity</h4><p>Minutes from the ORR, the Financial District and Gachibowli — your commute, shortened.</p></div></div>
+        <div class="pillar"><b>03</b><div><h4>Community</h4><p>An exclusive enclave of 1,181 residences, planned to Vastu principles for open, airy living.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESIDENCES -->
+<section class="residences" id="residences">
+  <div class="wrap">
+    <div class="res-head">
+      <div>
+        <div class="eyebrow rv">Residences</div>
+        <h2 class="rv d1">Homes, <em>thoughtfully</em> proportioned.</h2>
+      </div>
+      <div class="tabs rv d2" role="tablist">
+        @for (tab of tabs; track tab.key) {
+          <button type="button" role="tab" [class.on]="activeTab() === tab.key" [attr.aria-selected]="activeTab() === tab.key" (click)="selectTab(tab.key)">{{ tab.label }}</button>
+        }
+      </div>
+    </div>
+    <div class="res-body">
+      <div class="rv">
+        <button type="button" class="plan fade-swap" id="plan" [class.out]="swapping()" (click)="openPlan()" [attr.aria-label]="'Enlarge ' + residence().title + ' floor plans'">
+          <img [src]="residence().plan" [alt]="residence().planAlt" width="2000" height="1173" decoding="async">
+          <span class="pl-zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>
+            Click to enlarge
+          </span>
+        </button>
+      </div>
+      <div class="res-info fade-swap" [class.out]="swapping()">
+        <div>
+          <h3>{{ residence().title }}</h3>
+          <div class="size">{{ residence().size }}</div>
+          <p class="lead">{{ residence().desc }}</p>
+        </div>
+        <div>
+          <ul>
+            @for (spec of residence().specs; track spec[0]) {
+              <li><span>{{ spec[0] }}</span><span>{{ spec[1] }}</span></li>
+            }
+          </ul>
+          <a href="#enquire" class="btn">Request Floor Plans</a>
+        </div>
+      </div>
+    </div>
+    <dialog #planDialog class="plan-dialog" (click)="closePlan($event)" aria-label="Floor plans">
+      <img [src]="residence().plan" [alt]="residence().planAlt">
+      <button type="button" class="pd-close" (click)="planDialog.close()" aria-label="Close">×</button>
+    </dialog>
+  </div>
+</section>
+
+<!-- DUPLEX -->
+<section class="duplex" id="duplex">
+  <div class="big" aria-hidden="true">Duplex</div>
+  <div class="wrap dx-grid">
+    <div>
+      <div class="eyebrow rv">Signature Collection</div>
+      <h2 class="rv d1">Duplex living, <em>lifted</em> above the city.</h2>
+      <p class="lead rv d2">A rare offering in a high-rise: 3 BHK duplex homes that unfold across two levels, with a double-height living room and an internal staircase that separates living from rest.</p>
+      <div class="dx-figure rv d3">
+        <div><strong>2,400</strong><span>Sq.ft from</span></div>
+        <div><strong>2,550</strong><span>Sq.ft up to</span></div>
+        <div><strong>2</strong><span>Levels</span></div>
+      </div>
+    </div>
+    <div class="dx-levels">
+      <div class="level rv"><div class="n">L1</div><div><h4>The Social Level</h4><p>Double-height living and dining, an open kitchen and a deck that frames the skyline.</p></div></div>
+      <div class="level rv d1"><div class="n">L2</div><div><h4>The Private Level</h4><p>Bedroom suites set apart from everyday activity — quiet, private, restful.</p></div></div>
+      <div class="level rv d2"><div class="n">↕</div><div><h4>The Connection</h4><p>A sculpted internal stair that makes one home feel like a villa in the sky.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities" id="amenities">
+  <div class="wrap">
+    <div class="amen-head">
+      <div>
+        <div class="eyebrow rv">Your Address of Leisure</div>
+        <h2 class="rv d1">Every day, <em>a little resort.</em></h2>
+      </div>
+      <p class="lead rv d2">A clubhouse and landscaped decks designed for every age and every hour — from sunrise laps to evenings under the stars.</p>
+    </div>
+    <div class="amen-grid">
+      <div class="am feature rv"><span class="num">CLUBHOUSE</span><strong>55,000</strong><div><h4>sq.ft of amenities</h4><p>One of the largest amenity offerings in the Kokapet–Narsingi corridor.</p></div></div>
+      <div class="am rv d1"><span class="num">01</span>
+        <svg viewBox="0 0 40 40"><path d="M4 28c4 0 4 3 8 3s4-3 8-3 4 3 8 3 4-3 8-3M4 34c4 0 4 3 8 3s4-3 8-3 4 3 8 3 4-3 8-3M12 24V8a4 4 0 018 0M24 24V8a4 4 0 018 0M12 14h12M12 20h12"/></svg>
+        <div><h4>Swimming Pool</h4><p>Temperature-ready lap and leisure pools.</p></div></div>
+      <div class="am rv d2"><span class="num">02</span>
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 6v28M6 20h28M10 10c6 4 6 16 0 20M30 10c-6 4-6 16 0 20"/></svg>
+        <div><h4>Sports Courts</h4><p>Basketball and multi-sport courts.</p></div></div>
+      <div class="am rv"><span class="num">03</span>
+        <svg viewBox="0 0 40 40"><path d="M20 34c-8 0-12-6-12-12 6 0 12 4 12 12zM20 34c8 0 12-6 12-12-6 0-12 4-12 12zM20 34V14M20 14c-3-3-3-7 0-10 3 3 3 7 0 10z"/></svg>
+        <div><h4>Spa &amp; Wellness</h4><p>Spa, steam and sauna for slow evenings.</p></div></div>
+      <div class="am rv d1"><span class="num">04</span>
+        <svg viewBox="0 0 40 40"><path d="M4 30h32M8 30c0-9 5-16 12-16s12 7 12 16M14 30c0-5 3-9 6-9s6 4 6 9"/></svg>
+        <div><h4>Amphitheatre</h4><p>Open-air stage for celebrations and screenings.</p></div></div>
+      <div class="am rv d2"><span class="num">05</span>
+        <svg viewBox="0 0 40 40"><circle cx="12" cy="10" r="3"/><path d="M12 13l-3 9 6 3 2 9M9 22l-4 6M15 17l6 2M26 34c0-6 4-10 10-10"/></svg>
+        <div><h4>Jogging Track</h4><p>Landscaped running and cycling loops.</p></div></div>
+      <div class="am rv d3"><span class="num">06</span>
+        <svg viewBox="0 0 40 40"><path d="M8 34V18l12-10 12 10v16M14 34v-8h12v8M4 34h32"/><circle cx="20" cy="18" r="3"/></svg>
+        <div><h4>Kids' Play Zone</h4><p>Safe, supervised spaces for little ones.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="wrap loc-grid">
+    <div>
+      <div class="eyebrow rv">Location</div>
+      <h2 class="rv d1">Reside at the pulse of <em>New Hyderabad.</em></h2>
+      <p class="lead rv d2">Off Shankarpalli Road near Nandi Junction, The Line sits where the city's tech corridors, schools and the airport expressway meet.</p>
+      <div class="dist">
+        <div class="dist-row rv" (mouseenter)="pin.set('orr')"><strong>2<small>MIN</small></strong><div><h5>Outer Ring Road</h5><p>Kokapet / Narsingi interchange</p></div></div>
+        <div class="dist-row rv d1" (mouseenter)="pin.set('kok')"><strong>2<small>MIN</small></strong><div><h5>Kokapet</h5><p>Neopolis &amp; the growth corridor</p></div></div>
+        <div class="dist-row rv d2" (mouseenter)="pin.set('gac')"><strong>12<small>MIN</small></strong><div><h5>Gachibowli</h5><p>Financial District &amp; IT parks</p></div></div>
+        <div class="dist-row rv d3" (mouseenter)="pin.set('air')"><strong>25<small>MIN</small></strong><div><h5>RGIA Airport</h5><p>Via the Outer Ring Road</p></div></div>
+      </div>
+    </div>
+    <div class="map rv d1">
+      <svg viewBox="0 0 500 500" aria-label="Schematic location map">
+        <g stroke="rgba(255,255,255,.05)">
+          <path d="M0 50H500M0 100H500M0 150H500M0 200H500M0 250H500M0 300H500M0 350H500M0 400H500M0 450H500M50 0V500M100 0V500M150 0V500M200 0V500M250 0V500M300 0V500M350 0V500M400 0V500M450 0V500"/>
+        </g>
+        <!-- ORR -->
+        <ellipse cx="300" cy="260" rx="230" ry="210" fill="none" stroke="#c6a46a" stroke-opacity=".35" stroke-width="3" stroke-dasharray="1 0"/>
+        <text x="455" y="120" fill="#8b8f90" font-size="11" letter-spacing="3" font-family="Manrope">ORR</text>
+        <!-- roads -->
+        <path d="M0 300 C120 290 180 260 250 250 S400 230 500 200" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/>
+        <path d="M190 500 C200 400 230 320 250 250" stroke="rgba(255,255,255,.1)" stroke-width="1.5" fill="none"/>
+        <!-- destinations -->
+        <g font-family="Manrope" font-size="12" fill="#cfc9bf">
+          <g class="pt"><circle cx="88" cy="292" r="5" [attr.fill]="pin() === 'orr' ? '#dcc59a' : '#8b8f90'"/><text x="60" y="320">ORR Exit</text></g>
+          <g class="pt"><circle cx="230" cy="190" r="5" [attr.fill]="pin() === 'kok' ? '#dcc59a' : '#8b8f90'"/><text x="212" y="176">Kokapet</text></g>
+          <g class="pt"><circle cx="380" cy="160" r="5" [attr.fill]="pin() === 'gac' ? '#dcc59a' : '#8b8f90'"/><text x="360" y="146">Gachibowli</text></g>
+          <g class="pt"><circle cx="400" cy="440" r="5" [attr.fill]="pin() === 'air' ? '#dcc59a' : '#8b8f90'"/><text x="372" y="468">RGIA Airport</text></g>
+        </g>
+        <!-- site -->
+        <circle class="pulse" cx="160" cy="270" r="8" fill="none" stroke="#dcc59a"/>
+        <circle cx="160" cy="270" r="7" fill="#c6a46a"/>
+        <text x="96" y="306" fill="#f3efe7" font-family="Cormorant Garamond, Georgia, serif" font-size="20" letter-spacing="3">THE LINE</text>
+        <path [attr.d]="route()"stroke="#dcc59a" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- DEVELOPER -->
+<section class="dev" id="developer">
+  <div class="wrap">
+    <div class="eyebrow rv">The Developer</div>
+    <h2 class="rv d1">Terminus — <em>design-led</em> developments across India.</h2>
+    <p class="lead rv d2">For over a decade, Terminus has built homes and workplaces where architecture, detail and community come first. The Line is developed in partnership with NCC Urban and Optimity.</p>
+    <div class="dev-stats rv d3">
+      <div><strong><span data-count="13">0</span>+</strong><span>Years of experience</span></div>
+      <div><strong><span data-count="11">0</span>M</strong><span>Sq.ft upcoming</span></div>
+      <div><strong><span data-count="7">0</span>M</strong><span>Sq.ft completed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRE -->
+<section class="enquire" id="enquire">
+  <div class="wrap enq-grid">
+    <div>
+      <div class="eyebrow rv">Enquire</div>
+      <h2 class="rv d1">Your line to <em>the skyline</em> starts here.</h2>
+      <p class="lead rv d2">Get the brochure, pricing and floor plans, or schedule a private walkthrough of the experience centre.</p>
+      <div class="contact-list rv d3">
+        <div><span>Call</span><a href="tel:+910000000000">+91 00000 00000</a></div>
+        <div><span>Site</span><p>Shankarpalli – Hyderabad Rd, Power Welfare Society, Narsingi, Kokapet, Hyderabad, Telangana</p></div>
+        <div><span>Possession</span><p>Under construction · Expected 2028–29</p></div>
+      </div>
+    </div>
+    <form id="form" class="rv d1" novalidate (submit)="submit($event)">
+      @if (!submitted()) {
+      <div style="display:grid;gap:26px">
+        <div class="f2">
+          <div class="field"><input #nm id="nm" required placeholder=" "><label for="nm">Full name</label></div>
+          <div class="field"><input #ph id="ph" type="tel" required placeholder=" " pattern="[0-9+ ]{10,14}" [style.border-color]="phoneError() ? '#d9776a' : null" (input)="phoneError.set(false)"><label for="ph">Phone</label></div>
+        </div>
+        <div class="field"><input id="em" type="email" placeholder=" "><label for="em">Email</label></div>
+        <div>
+          <p style="font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Interested in</p>
+          <div class="chips">
+            <label><input type="radio" name="cfg" checked><span>2 BHK</span></label>
+            <label><input type="radio" name="cfg"><span>3 BHK</span></label>
+            <label><input type="radio" name="cfg"><span>Duplex</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <select id="pur" required><option value="" disabled selected hidden></option><option>Download brochure</option><option>Schedule a site visit</option><option>Pricing &amp; offers</option></select>
+          <label for="pur">I'd like to</label>
+        </div>
+        <p class="consent">By submitting, you agree to be contacted by The Line's sales team via call, SMS, WhatsApp or email.</p>
+        <button class="btn solid" type="submit" style="justify-self:start">Submit Enquiry</button>
+      </div>
+      } @else {
+      <div class="ok" style="display:block"><h3>Thank you.</h3><p class="lead" style="margin:auto">A relationship manager will be in touch shortly.</p></div>
+      }
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a href="#top" class="logo" style="margin-bottom:24px"><strong>THE LINE</strong><span>A Terminus Project</span></a>
+        <p style="max-width:340px">High-rise residences and duplex homes in Kokapet–Narsingi, Hyderabad.</p>
+      </div>
+      <div><h6>Explore</h6><a href="#why">The Project</a><a href="#residences">Residences</a><a href="#duplex">Duplex</a><a href="#amenities">Amenities</a><a href="#location">Location</a></div>
+      <div><h6>Visit</h6><p>Shankarpalli – Hyderabad Rd,<br>Narsingi, Kokapet,<br>Hyderabad, Telangana</p></div>
+    </div>
+    <div class="legal">
+      <span>TS RERA No. <b>P02400007119</b> · rera.telangana.gov.in</span>
+      <span>Images are artistic impressions. Specifications and areas are indicative and subject to change.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar"><a href="tel:+910000000000">Call</a><a href="#enquire">Enquire</a></div>

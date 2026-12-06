@@ -1,0 +1,44 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+interface Project {
+  link: string;
+  name: string;
+  kind: string;
+  location: string;
+  tagline: string;
+  facts: string[];
+  image: string;
+  position: string;
+}
+
+@Component({
+  selector: 'app-home',
+  imports: [RouterLink],
+  styleUrl: './home.css',
+  templateUrl: './home.html',
+})
+export class Home {
+  protected readonly projects: Project[] = [
+    {
+      link: '/the-line',
+      name: 'The Line',
+      kind: 'High-rise residences',
+      location: 'Kokapet · Narsingi, Hyderabad',
+      tagline: 'Live where the city is headed next.',
+      facts: ['2 & 3 BHK', '33 floors', '1,181 residences'],
+      image: 'line/terminues_line_banner-1500.webp',
+      position: '72% center',
+    },
+    {
+      link: '/the-pointe',
+      name: 'The Pointe',
+      kind: 'Luxury villas',
+      location: 'Gollur, Hyderabad',
+      tagline: 'Journey to perfection.',
+      facts: ['192 villas', '4,000 – 6,900 sq.ft', '37 acres'],
+      image: 'pointe/villa-hero.jpg',
+      position: '60% center',
+    },
+  ];
+}

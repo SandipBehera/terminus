@@ -1,0 +1,364 @@
+<!-- NAV -->
+<nav [class.solid]="scrolled() || menuOpen()">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="The Pointe — home">
+      <strong>THE POIN<span class="t">T</span>E</strong>
+      <span>A Terminus Project</span>
+    </a>
+    <div class="links" [class.open]="menuOpen()">
+      <a href="#overview">Overview</a>
+      <a href="#villas">Villas</a>
+      <a href="#floor-plans">Floor Plans</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#master-plan">Master Plan</a>
+      <a href="#location">Location</a>
+      <a href="#specifications">Specifications</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#enquire" class="btn solid">Enquire</a>
+      <button type="button" class="burger" aria-label="Menu" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <img [src]="img + 'villa-hero.jpg'" alt="" width="1299" height="651" fetchpriority="high">
+  </div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow light rv">Luxury villas in Gollur, Hyderabad</p>
+    <h1 class="rv d1">Journey to <b>Perfection</b></h1>
+    <div class="hero-actions rv d2">
+      <a href="#enquire" class="btn solid">Book a Site Visit</a>
+      <a href="#floor-plans" class="btn ghost">View Floor Plans</a>
+    </div>
+  </div>
+  <div class="hero-strip rv d3">
+    <div class="wrap">
+      <div><strong data-count="192">0</strong><span>Villas</span></div>
+      <div><strong>4,000 – 6,900</strong><span>Sq.ft villa sizes</span></div>
+      <div><strong><span data-count="30000">0</span></strong><span>Sq.ft clubhouse</span></div>
+      <div><strong data-count="37">0</strong><span>Acres of perfection</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- OVERVIEW: night garden -->
+<section class="sanctuary" id="overview">
+  <img class="bleed" [src]="img + 'garden-night.jpg'" alt="A lit garden path through lush parkland at dusk, with villas beyond" width="1299" height="596" loading="lazy">
+  <div class="wrap">
+    <p class="quote rv">With lush green parks in front of every villa, The Pointe is your personal sanctuary in nature’s embrace.</p>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey">
+  <div class="journey-grid">
+    <div class="journey-img rv"><img [src]="img + 'journey-vase.jpg'" alt="" width="651" height="651" loading="lazy"></div>
+    <div class="journey-text">
+      <p class="eyebrow rv">The Pointe</p>
+      <h2 class="rv d1">Journey to <b>perfection</b></h2>
+      <p class="lead rv d2">The Pointe embodies the continual pursuit of excellence that our esteemed buyers value. Choosing a home here is a continuation of a lifetime dedicated to achieving the highest standards.</p>
+      <p class="lead rv d3">It’s not just about finding a place to live, but about embracing a lifestyle where every moment is an opportunity to experience the pinnacle of comfort and luxury. From expansive living spaces to exquisite finishes, this is more than just a home; it’s a testament to a life lived in pursuit of perfection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AT A GLANCE -->
+<section class="glance">
+  <div class="glance-bg" aria-hidden="true"><img [src]="img + 'aerial-grey.jpg'" alt="" loading="lazy"></div>
+  <div class="wrap glance-grid">
+    <div class="glance-main">
+      <div class="gm rv"><strong data-count="192">0</strong><span>Villas</span></div>
+      <div class="gm rv d1"><span class="k">Villa sizes</span><strong>4000 – 6900</strong><span>Sq.ft</span></div>
+      <div class="gm-pair rv d2">
+        <div class="gm"><strong>30,000</strong><span>Sq.ft clubhouse</span></div>
+        <div class="gm"><strong data-count="37">0</strong><span>Acres of perfection</span></div>
+      </div>
+    </div>
+    <div class="facts">
+      @for (f of facts; track f.label; let i = $index) {
+        <div class="fact rv" [class.d1]="i % 3 === 1" [class.d2]="i % 3 === 2">
+          <strong [class.word]="f.value === 'Back Alley'">{{ f.value }}</strong>
+          <span>{{ f.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- VILLAS: a perfect balance -->
+<section class="villas" id="villas">
+  <div class="wrap">
+    <div class="split-head">
+      <h2 class="rv">A perfect <b>balance</b></h2>
+      <p class="lead rv d1">Every villa is designed such that its elevation is an aesthetic balance of modern classic architecture and contemporary minimalism. Sensitive combinations of mass and fenestrations give the villa a timeless composition that will blend well with the project landscape.</p>
+    </div>
+  </div>
+  <div class="wide-img rv d1">
+    <img [src]="img + 'villas-street.jpg'" alt="A row of contemporary villas with roof gardens along a tree-lined street" width="1224" height="452" loading="lazy">
+  </div>
+
+  <div class="wrap interiors">
+    <div class="split-head">
+      <div>
+        <p class="eyebrow rv">Interiors</p>
+        <h2 class="rv d1">Spaces made for <b>living</b></h2>
+      </div>
+      <p class="lead rv d2">Expansive living spaces and exquisite finishes, from the living room to the walk-in closet.</p>
+    </div>
+    <div class="gallery">
+      @for (it of interiors; track it.src; let i = $index) {
+        <button type="button" class="tile rv" [class.d1]="i % 4 === 1" [class.d2]="i % 4 === 2" [class.d3]="i % 4 === 3" (click)="openLightbox(interiors, i)" [attr.aria-label]="'View ' + it.label">
+          <img [src]="it.src" [alt]="it.alt" loading="lazy">
+          <span class="cap">{{ it.label }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- FLOOR PLANS -->
+<section class="plans" id="floor-plans">
+  <div class="wrap">
+    <div class="split-head">
+      <div>
+        <p class="eyebrow rv">Floor Plans</p>
+        <h2 class="rv d1">Twelve villa types, <b>three floors each</b></h2>
+      </div>
+      <p class="lead rv d2">Choose a villa by its facing and size to see the ground, first and second floor plans with every room’s dimensions.</p>
+    </div>
+
+    <div class="plan-filter rv" role="group" aria-label="Filter by facing">
+      @for (f of facings; track f) {
+        <button type="button" [class.on]="facing() === f" [attr.aria-pressed]="facing() === f" (click)="setFacing(f)">{{ f === 'All' ? 'All facings' : f + ' facing' }}</button>
+      }
+    </div>
+
+    <div class="plan-sizes rv" role="tablist" aria-label="Villa sizes">
+      @for (p of plans(); track p.page) {
+        <button type="button" role="tab" [class.on]="activePlan() === p" [attr.aria-selected]="activePlan() === p" (click)="selectPlan(p)">
+          <strong>{{ p.size }}</strong><span>sq.ft · {{ p.facing }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="plan-view rv" [class.out]="swapping()">
+      <div class="plan-meta">
+        <span class="k">{{ shownPlan().facing }} facing</span>
+        <strong>{{ shownPlan().size }}</strong>
+        <span class="k">Sq.ft</span>
+        <ul>
+          @for (h of shownPlan().highlights; track h) { <li>{{ h }}</li> }
+          <li>Ground + 2 floors</li>
+          <li>Two-car parking</li>
+        </ul>
+        <button type="button" class="btn" (click)="openLightbox([planImg(shownPlan())])">Enlarge plan</button>
+      </div>
+      <button type="button" class="plan-img" (click)="openLightbox([planImg(shownPlan())])" [attr.aria-label]="'Enlarge the ' + shownPlan().size + ' sq.ft plan'">
+        <img [src]="planSrc(shownPlan())" [alt]="planImg(shownPlan()).alt" width="2592" height="1200" loading="lazy">
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CLUBHOUSE -->
+<section class="clubhouse" id="amenities">
+  <div class="club-grid">
+    <div class="club-text">
+      <p class="eyebrow rv">A place for all</p>
+      <h2 class="rv d1">Clubhouse</h2>
+      <p class="lead rv d2">The clubhouse, named <b>The Foyer</b>, has been conceptualised as the epicentre of its community. Designed to bring people together, it extends over the gate as the vehicular and pedestrian entry into The Pointe: a linear two-storied building with functional spaces interspersed with areas for interaction.</p>
+      <p class="lead rv d3">Its green landscaping is being designed to attract butterflies and birds that naturally enhance biodiversity. Coming home to such a lush environment brings an immediate sense of calm and tranquility.</p>
+    </div>
+    <div class="club-img rv d1"><img [src]="img + 'clubhouse.jpg'" alt="The Foyer clubhouse with its long canopy over the entrance" width="942" height="380" loading="lazy"><span>Clubhouse</span></div>
+  </div>
+
+  <div class="wrap">
+    <h2 class="sub rv">Amenities</h2>
+    <div class="amen-grid">
+      @for (a of amenities; track a.src; let i = $index) {
+        <button type="button" class="tile rv" [class.d1]="i % 2 === 1" (click)="openLightbox(amenities, i)" [attr.aria-label]="'View ' + a.label">
+          <img [src]="a.src" [alt]="a.alt" loading="lazy">
+          <span class="cap">{{ a.label }}</span>
+        </button>
+      }
+    </div>
+    <div class="other rv">
+      <h3>Other amenities</h3>
+      <ul>@for (o of otherAmenities; track o) { <li>{{ o }}</li> }</ul>
+    </div>
+  </div>
+</section>
+
+<!-- LANDSCAPE -->
+<section class="landscape">
+  <div class="wrap">
+    <div class="zones">
+      <button type="button" class="tile big rv" (click)="openLightbox(zones, 0)" aria-label="View landscape image 1"><img [src]="zones[0].src" [alt]="zones[0].alt" loading="lazy"></button>
+      <div class="zone-text">
+        <h2 class="rv">Active &amp; <b>passive zones</b></h2>
+        <p class="lead rv d1">The active green zone provides health and fitness with playing fields and outdoor gym equipment.</p>
+        <p class="lead rv d2">Relax at the cafeteria or enjoy a quiet and peaceful walk in our passive zone, lined with leisurely spaces to rest in.</p>
+      </div>
+      <div class="zone-stack">
+        @for (z of zones.slice(1); track z.src; let i = $index) {
+          <button type="button" class="tile rv" [class.d1]="i === 1" (click)="openLightbox(zones, i + 1)" [attr.aria-label]="'View landscape image ' + (i + 2)"><img [src]="z.src" [alt]="z.alt" loading="lazy"></button>
+        }
+      </div>
+    </div>
+
+    <div class="philosophy">
+      <div class="phil-text">
+        <h2 class="rv">Landscape <b>philosophy</b></h2>
+        <p class="lead rv d1">The landscape design emphasizes sustainability, featuring native trees and flora to support the ecosystem. A central promenade divides the complex into north and south zones while connecting green spaces for leisure, relaxation and social interaction.</p>
+        <p class="lead rv d2">Key areas such as the entrance forecourt and confluence zone are thoughtfully crafted with signature sculptures, a coffee point and an amphitheatre to encourage community engagement and a sense of belonging.</p>
+      </div>
+      @for (l of landscape; track l.src; let i = $index) {
+        <button type="button" class="tile night rv" [class.d1]="i === 1" [class.d2]="i === 2" (click)="openLightbox(landscape, i)" [attr.aria-label]="'View sculpture image ' + (i + 1)"><img [src]="l.src" [alt]="l.alt" loading="lazy"></button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- MASTER PLAN -->
+<section class="master" id="master-plan">
+  <div class="wrap">
+    <div class="split-head">
+      <div>
+        <p class="eyebrow rv">Master Plan</p>
+        <h2 class="rv d1">192 villas around <b>fifteen parks</b></h2>
+      </div>
+      <p class="lead rv d2">A central promenade runs from the clubhouse at the entrance through the community, with pocket greens between every court and service alleys behind the homes.</p>
+    </div>
+    <button type="button" class="mp-img rv" (click)="openLightbox([masterPlan])" aria-label="Enlarge the master plan">
+      <img [src]="masterPlan.src" [alt]="masterPlan.alt" width="2600" height="1347" loading="lazy">
+      <span class="zoom-hint">Click to enlarge</span>
+    </button>
+    <ul class="legend rv">
+      @for (l of legend; track l[0]) { <li><b>{{ l[0] }}</b>{{ l[1] }}</li> }
+      <li><i class="track"></i>Walking Track</li>
+    </ul>
+  </div>
+  <!-- <div class="aerial rv">
+    <img [src]="img + 'aerial.jpg'" alt="Aerial view of The Pointe’s villas, parks and clubhouse" width="998" height="497" loading="lazy">
+  </div> -->
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="wrap loc-grid">
+    <button type="button" class="map rv" (click)="openLightbox([locationMap])" aria-label="Enlarge the location map">
+      <img [src]="locationMap.src" [alt]="locationMap.alt" width="2000" height="1620" loading="lazy">
+    </button>
+    <div class="keys rv d1">
+      <h2>Key <b>distances</b></h2>
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Distance<br><small>(km)</small></th><th scope="col">Time<br><small>(min)</small></th></tr></thead>
+        <tbody>
+          @for (d of distances; track d.name) {
+            <tr><th scope="row">{{ d.name }}</th><td>{{ d.km }}</td><td>{{ d.min }}</td></tr>
+          }
+        </tbody>
+      </table>
+      <div class="qr">
+        <img [src]="img + 'location-qr.png'" alt="QR code linking to The Pointe on Google Maps" width="120" height="120" loading="lazy">
+        <span>Scan for location<br>on Google</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIFICATIONS -->
+<section class="specs" id="specifications">
+  <div class="wrap spec-grid">
+    <div>
+      <h2 class="rv">Specifi&shy;cations</h2>
+      <p class="lead rv d1">How every villa at The Pointe is built and finished.</p>
+      <div class="note rv d2">
+        <h3>Note</h3>
+        <p>The following elements are not under our scope of work:</p>
+        <ul>@for (n of notInScope; track n) { <li>{{ n }}</li> }</ul>
+      </div>
+    </div>
+    <div class="acc">
+      @for (s of specs; track s.title; let first = $first) {
+        <details class="rv" [open]="first">
+          <summary>{{ s.title }}</summary>
+          <dl>
+            @for (it of s.items; track it[0]) { <dt>{{ it[0] }}</dt><dd>{{ it[1] }}</dd> }
+          </dl>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRE -->
+<section class="enquire" id="enquire">
+  <div class="wrap enq-grid">
+    <div>
+      <p class="eyebrow rv">Get in touch</p>
+      <h2 class="rv d1">Begin your journey to <b>perfection</b></h2>
+      <div class="contact rv d2">
+        <a [href]="phoneHref"><span>Call</span>{{ phone }}</a>
+        <a [href]="'mailto:' + email"><span>Email</span>{{ email }}</a>
+        <a href="https://www.thepointe.in" target="_blank" rel="noopener"><span>Web</span>www.thepointe.in</a>
+      </div>
+      <div class="dev rv d3">
+        <p class="k">Developed by</p>
+        <p>The Pointe is the confluence of some of the finest minds in the architecture and design industry.</p>
+        <img [src]="img + 'partners.jpg'" alt="Terminus, IDM, Team 01, Landbase Consulting, Studio Chintala and Z-A" width="904" height="740" loading="lazy">
+      </div>
+    </div>
+    <form class="rv d1" novalidate (submit)="submit($event)">
+      @if (!submitted()) {
+        <h3>Book a site visit</h3>
+        <div class="field"><input #nm id="pt-nm" required placeholder=" " autocomplete="name"><label for="pt-nm">Full name</label></div>
+        <div class="field"><input #ph id="pt-ph" type="tel" required placeholder=" " autocomplete="tel" [class.err]="phoneError()" (input)="phoneError.set(false)"><label for="pt-ph">Phone</label></div>
+        @if (phoneError()) { <p class="err-msg" role="alert">Enter a valid phone number.</p> }
+        <div class="field"><input id="pt-em" type="email" placeholder=" " autocomplete="email"><label for="pt-em">Email</label></div>
+        <fieldset class="chips">
+          <legend>I’m interested in</legend>
+          @for (i of interests; track i.key) {
+            <label><input type="radio" name="pt-interest" [checked]="interest() === i.key" (change)="interest.set(i.key)"><span>{{ i.label }}</span></label>
+          }
+        </fieldset>
+        <button class="btn solid" type="submit">Submit</button>
+        <p class="consent">Your information is kept strictly confidential.</p>
+      } @else {
+        <div class="ok" role="status"><h3>Thank you.</h3><p>A relationship manager will be in touch shortly.</p></div>
+      }
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <strong>THE POIN<span class="t">T</span>E</strong>
+      <span>A Terminus Project</span>
+    </a>
+    <p class="rera">RERA # P02400006721 | rera.telangana.gov.in</p>
+    <p class="disclaimer">While every reasonable care has been taken in preparing this information, the developers and its agents cannot be held responsible for any inaccuracies. The layout and building plans, specifications of building(s) / complex and the villas are tentative and subject to variations. NJC Avenues LLP may effect such variations, additions, alterations, deletions and / or modifications as it may, at its sole discretion, deem appropriate and fit or as may be directed by any competent authority. Furniture layouts and fenestrations shown are indicative of how the unit can be used; no furniture is provided with the villas. All renderings, floor plans, pictures and maps are artist’s conceptions and not actual depictions of the buildings, walls, roadways or landscaping. This is purely conceptual and does not constitute a legal offering.</p>
+    <p class="tagline">Journey to <b>Perfection</b></p>
+  </div>
+</footer>
+
+<div class="mbar"><a [href]="phoneHref">Call</a><a href="#enquire">Enquire</a></div>
+
+<!-- LIGHTBOX -->
+<dialog #lightbox class="lightbox" (click)="onLightboxClick($event)" (keydown)="onLightboxKey($event)" aria-label="Image viewer">
+  @if (lbCurrent(); as cur) {
+    <figure>
+      <img [src]="cur.src" [alt]="cur.alt">
+      @if (cur.label) { <figcaption>{{ cur.label }}@if (lbItems().length > 1) { <span> · {{ lbIndex() + 1 }} / {{ lbItems().length }}</span> }</figcaption> }
+    </figure>
+    @if (lbItems().length > 1) {
+      <button type="button" class="lb-nav prev" (click)="step(-1)" aria-label="Previous image">‹</button>
+      <button type="button" class="lb-nav next" (click)="step(1)" aria-label="Next image">›</button>
+    }
+  }
+  <button type="button" class="lb-close" (click)="lightbox.close()" aria-label="Close">×</button>
+</dialog>
