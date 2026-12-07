@@ -13,7 +13,7 @@ export const routes: Routes = [
       title: 'The Line',
       description:
         'The Line is a premium residential project offering 2 and 3 BHK apartments with world-class amenities, designed for modern living.',
-      icon: 'https://keyonprop.com/favicon.ico',
+      icon: 'line_logo.ico',
       keywords:
         'The Line, The Line apartments, The Line 2 BHK, The Line 3 BHK, The Line amenities, The Line floor plans, The Line location, The Line site plan, The Line price list, The Line brochure',
     },
@@ -26,7 +26,7 @@ export const routes: Routes = [
       title: 'The Pointe',
       description:
         'The Pointe is a premium residential project offering 2 and 3 BHK apartments with world-class amenities, designed for modern living.',
-      icon: 'https://keyonprop.com/favicon.ico',
+      icon: 'line_logo.ico',
       keywords:
         'The Pointe, The Pointe apartments, The Pointe 2 BHK, The Pointe 3 BHK, The Pointe amenities, The Pointe floor plans, The Pointe location, The Pointe site plan, The Pointe price list, The Pointe brochure',
     },
