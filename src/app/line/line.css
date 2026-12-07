@@ -215,6 +215,9 @@ footer{padding:80px 0 40px;border-top:1px solid rgba(255,255,255,.07)}
 .ft a:hover{color:var(--stone)}
 .legal{margin-top:70px;padding-top:26px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.74rem;color:#6d6a63}
 .legal b{color:var(--gold-soft);font-weight:500}
+.partner{margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);font-size:.72rem;line-height:1.7;color:#8a867d}
+.partner p+p{margin-top:10px}
+.partner b{color:var(--gold-soft);font-weight:500}
 
 /* sticky mobile bar */
 .mbar{display:none}
