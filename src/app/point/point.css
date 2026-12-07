@@ -300,9 +300,12 @@ footer .logo{color:var(--ink);align-items:center}
   .amen-grid{grid-template-columns:1fr}
   .other{grid-template-columns:1fr;gap:12px}
   .gm-pair{grid-template-columns:1fr}
-  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60}
   .mbar a{padding:16px;text-align:center;font:600 .72rem var(--body);letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:#fff}
   .mbar a:last-child{background:var(--orange)}
   footer{padding-bottom:110px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.btn:disabled{opacity:.6;cursor:progress}
+.mbar a.wa{background:#25d366;color:#fff}

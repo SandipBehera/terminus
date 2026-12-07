@@ -4,7 +4,7 @@
 <nav id="nav" [class.solid]="scrolled()">
   <div class="wrap">
     <a href="#top" class="logo" aria-label="The Line — home">
-        <img src="line_logo.jpeg" alt="The Line" width="100%" height="50" decoding="async"/>
+        <img src="the-line_logo.jpeg" alt="The Line" width="100%" height="50" decoding="async"/>
     </a>
     <div class="links" id="links" [class.open]="menuOpen()">
       <a href="#why">The Project</a>
@@ -235,37 +235,34 @@
       <h2 class="rv d1">Your line to <em>the skyline</em> starts here.</h2>
       <p class="lead rv d2">Get the brochure, pricing and floor plans, or schedule a private walkthrough of the experience centre.</p>
       <div class="contact-list rv d3">
-        <div><span>Call</span><a href="tel:+910000000000">+91 00000 00000</a></div>
+        <div><span>Call</span><a href="tel:+919030515871">+91 90305 15871</a></div>
         <div><span>Site</span><p>Shankarpalli – Hyderabad Rd, Power Welfare Society, Narsingi, Kokapet, Hyderabad, Telangana</p></div>
         <div><span>Possession</span><p>Under construction · Expected 2028–29</p></div>
       </div>
     </div>
     <form id="form" class="rv d1" novalidate (submit)="submit($event)">
-      @if (!submitted()) {
       <div style="display:grid;gap:26px">
         <div class="f2">
           <div class="field"><input #nm id="nm" required placeholder=" "><label for="nm">Full name</label></div>
           <div class="field"><input #ph id="ph" type="tel" required placeholder=" " pattern="[0-9+ ]{10,14}" [style.border-color]="phoneError() ? '#d9776a' : null" (input)="phoneError.set(false)"><label for="ph">Phone</label></div>
         </div>
-        <div class="field"><input id="em" type="email" placeholder=" "><label for="em">Email</label></div>
+        <div class="field"><input #em id="em" type="email" placeholder=" "><label for="em">Email</label></div>
         <div>
           <p style="font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Interested in</p>
           <div class="chips">
-            <label><input type="radio" name="cfg" checked><span>2 BHK</span></label>
-            <label><input type="radio" name="cfg"><span>3 BHK</span></label>
-            <label><input type="radio" name="cfg"><span>Duplex</span></label>
+            @for (c of configs; track c) {
+              <label><input type="radio" name="cfg" [checked]="config() === c" (change)="config.set(c)"><span>{{ c }}</span></label>
+            }
           </div>
         </div>
         <div class="field">
-          <select id="pur" required><option value="" disabled selected hidden></option><option>Download brochure</option><option>Schedule a site visit</option><option>Pricing &amp; offers</option></select>
+          <select #pur id="pur" required><option value="" disabled selected hidden></option><option>Download brochure</option><option>Schedule a site visit</option><option>Pricing &amp; offers</option></select>
           <label for="pur">I'd like to</label>
         </div>
         <p class="consent">By submitting, you agree to be contacted by The Line's sales team via call, SMS, WhatsApp or email.</p>
-        <button class="btn solid" type="submit" style="justify-self:start">Submit Enquiry</button>
+        @if (sendError()) { <p role="alert" style="color:#d9776a;font-size:.85rem">Sorry, we couldn't send your details. Please try again.</p> }
+        <button class="btn solid" type="submit" style="justify-self:start" [disabled]="sending()">{{ sending() ? 'Sending…' : 'Submit Enquiry' }}</button>
       </div>
-      } @else {
-      <div class="ok" style="display:block"><h3>Thank you.</h3><p class="lead" style="margin:auto">A relationship manager will be in touch shortly.</p></div>
-      }
     </form>
   </div>
 </section>
@@ -287,4 +284,6 @@
   </div>
 </footer>
 
-<div class="mbar"><a href="tel:+910000000000">Call</a><a href="#enquire">Enquire</a></div>
+<div class="mbar"><a href="tel:+919030515871">Call</a><a class="wa" [href]="waHref" target="_blank" rel="noopener">WhatsApp</a><a href="#enquire">Enquire</a></div>
+
+<app-whatsapp project="The Line" />

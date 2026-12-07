@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { VisitorTracking } from '../visitor-tracking';
 
 interface Project {
   link: string;
@@ -41,4 +42,12 @@ export class Home {
       position: '60% center',
     },
   ];
+  constructor(private VisitorTrackerService:VisitorTracking) {}
+  
+    ngOnInit(): void {
+      this.VisitorTrackerService.logVisitor('https://terminus-group.keyonprop.com/').subscribe({
+        next: (res) => console.log('Visitor logged', res),
+        error: (err) => console.error('Error logging visitor:', err)
+      });;
+    }
 }

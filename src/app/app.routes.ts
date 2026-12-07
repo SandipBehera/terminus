@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Home } from './home/home';
 import { Line } from './line/line';
 import { Point } from './point/point';
+import { ThankYou } from './thank-you/thank-you';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Terminus — Projects' },
@@ -31,5 +32,6 @@ export const routes: Routes = [
         'The Pointe, The Pointe apartments, The Pointe 2 BHK, The Pointe 3 BHK, The Pointe amenities, The Pointe floor plans, The Pointe location, The Pointe site plan, The Pointe price list, The Pointe brochure',
     },
   },
+  { path: 'thank-you', component: ThankYou, title: 'Thank you — Terminus' },
   { path: '**', redirectTo: '' },
 ];

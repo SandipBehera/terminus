@@ -1,4 +1,8 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { VisitorTracking } from '../visitor-tracking';
+import { Router } from '@angular/router';
+import { Whatsapp, whatsappLink } from '../whatsapp/whatsapp';
+import { LeadStore } from '../lead-store';
 
 type Facing = 'East' | 'West' | 'North';
 type Interest = 'visit' | 'brochure' | 'plans';
@@ -27,6 +31,7 @@ const PLANS: Plan[] = [
 
 @Component({
   selector: 'app-point',
+  imports: [Whatsapp],
   styleUrl: './point.css',
   templateUrl: './point.html',
   host: {
@@ -39,9 +44,9 @@ export class Point {
   private swapTimer?: ReturnType<typeof setTimeout>;
 
   protected readonly img = IMG;
-  protected readonly phone = '+91 9597 40 30 30';
-  protected readonly phoneHref = 'tel:+919597403030';
-  protected readonly email = 'sales@terminus-global.com';
+  protected readonly phone = '+919030515871';
+  protected readonly phoneHref = 'tel:+919030515871';
+  protected readonly email = 'info@keyonprop.com';
 
   // nav
   protected readonly scrolled = signal(false);
@@ -197,12 +202,17 @@ export class Point {
     { key: 'plans', label: 'Floor plans' },
   ];
   protected readonly interest = signal<Interest>('visit');
-  protected readonly submitted = signal(false);
   protected readonly phoneError = signal(false);
   private readonly nameInput = viewChild<ElementRef<HTMLInputElement>>('nm');
   private readonly phoneInput = viewChild<ElementRef<HTMLInputElement>>('ph');
+  private readonly emailInput = viewChild<ElementRef<HTMLInputElement>>('em');
+  protected readonly sending = signal(false);
+  protected readonly sendError = signal(false);
+  private readonly leads = inject(LeadStore);
+  private readonly router = inject(Router);
+  protected readonly waHref = whatsappLink('The Pointe');
 
-  constructor() {
+  constructor(private VisitorTrackerService:VisitorTracking) {
     const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
@@ -305,7 +315,31 @@ export class Point {
       return;
     }
     this.phoneError.set(false);
-    this.submitted.set(true);
+    if (this.sending()) return;
+    this.sending.set(true);
+    this.sendError.set(false);
+    this.leads
+      .formSubmit({
+        name: name.value.trim(),
+        phone: phone.value.trim(),
+        email: this.emailInput()?.nativeElement.value.trim() ?? '',
+        projectName: 'The Pointe',
+        interest: this.interests.find((i) => i.key === this.interest())?.label ?? '',
+      })
+      .subscribe({
+        next: () => {
+          this.sending.set(false);
+          // first name travels in navigation state, not the URL, so it stays out of logs and history
+          this.router.navigate(['/thank-you'], {
+            queryParams: { project: 'the-pointe' },
+            state: { name: name.value.trim().split(/\s+/)[0] },
+          });
+        },
+        error: () => {
+          this.sending.set(false);
+          this.sendError.set(true);
+        },
+      });
   }
 
   private count(el: HTMLElement): void {
@@ -321,4 +355,11 @@ export class Point {
     };
     requestAnimationFrame(step);
   }
+  ngOnInit(): void {
+    this.VisitorTrackerService.logVisitor('https://terminus-group.keyonprop.com/the-pointe').subscribe({
+      next: (res) => console.log('Visitor logged', res),
+      error: (err) => console.error('Error logging visitor:', err)
+    });
+  }
+  
 }

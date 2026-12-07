@@ -1,4 +1,8 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { VisitorTracking } from '../visitor-tracking';
+import { Router } from '@angular/router';
+import { Whatsapp, whatsappLink } from '../whatsapp/whatsapp';
+import { LeadStore } from '../lead-store';
 
 type ResKey = '2' | '3' ;
 type PinKey = 'orr' | 'kok' | 'gac' | 'air';
@@ -35,6 +39,7 @@ const PINS: Record<PinKey, [number, number]> = { orr: [88, 292], kok: [230, 190]
 
 @Component({
   selector: 'app-line',
+  imports: [Whatsapp],
   styleUrl: './line.css',
   templateUrl: './line.html',
   host: {
@@ -69,15 +74,22 @@ export class Line {
   });
 
   // form
-  protected readonly submitted = signal(false);
   protected readonly phoneError = signal(false);
   private readonly nameInput = viewChild<ElementRef<HTMLInputElement>>('nm');
   private readonly phoneInput = viewChild<ElementRef<HTMLInputElement>>('ph');
+  private readonly emailInput = viewChild<ElementRef<HTMLInputElement>>('em');
+  private readonly purposeSelect = viewChild<ElementRef<HTMLSelectElement>>('pur');
+  protected readonly configs = ['2 BHK', '3 BHK'];
+  protected readonly config = signal(this.configs[0]);
+  protected readonly sending = signal(false);
+  protected readonly sendError = signal(false);
+  private readonly leads = inject(LeadStore);
+  private readonly router = inject(Router);
+  protected readonly waHref = whatsappLink('The Line');
   private readonly planDialog = viewChild<ElementRef<HTMLDialogElement>>('planDialog');
 
-  constructor() {
+  constructor(private VisitorTrackerService:VisitorTracking) {
     const destroyRef = inject(DestroyRef);
-
     afterNextRender(() => {
       this.onScroll();
       // warm the cache so switching tabs doesn't wait on the other plan image
@@ -157,7 +169,32 @@ export class Line {
       return;
     }
     this.phoneError.set(false);
-    this.submitted.set(true);
+    if (this.sending()) return;
+    this.sending.set(true);
+    this.sendError.set(false);
+    this.leads
+      .formSubmit({
+        name: name.value.trim(),
+        phone: phone.value.trim(),
+        email: this.emailInput()?.nativeElement.value.trim() ?? '',
+        projectName: 'The Line',
+        interest: this.config(),
+        purpose: this.purposeSelect()?.nativeElement.value ?? '',
+      })
+      .subscribe({
+        next: () => {
+          this.sending.set(false);
+          // first name travels in navigation state, not the URL, so it stays out of logs and history
+          this.router.navigate(['/thank-you'], {
+            queryParams: { project: 'the-line' },
+            state: { name: name.value.trim().split(/\s+/)[0] },
+          });
+        },
+        error: () => {
+          this.sending.set(false);
+          this.sendError.set(true);
+        },
+      });
   }
 
   private count(el: HTMLElement): void {
@@ -172,5 +209,11 @@ export class Line {
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
+  }
+  ngOnInit(): void {
+    this.VisitorTrackerService.logVisitor('https://terminus-group.keyonprop.com/the-line').subscribe({
+      next: (res) => console.log('Visitor logged', res),
+      error: (err) => console.error('Error logging visitor:', err)
+    });
   }
 }
