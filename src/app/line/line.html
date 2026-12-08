@@ -3,18 +3,18 @@
 <!-- NAV -->
 <nav id="nav" [class.solid]="scrolled()">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="The Line — home">
+    <a href="the-line" class="logo" aria-label="The Line — home">
         <img src="the-line_logo.jpeg" alt="The Line" width="100%" height="50" decoding="async"/>
     </a>
     <div class="links" id="links" [class.open]="menuOpen()">
-      <a href="#why">The Project</a>
-      <a href="#residences">Residences</a>
-      <a href="#duplex">Duplex</a>
-      <a href="#amenities">Amenities</a>
-      <a href="#location">Location</a>
+      <a href="the-line/overview">The Project</a>
+      <a href="the-line/residences">Residences</a>
+      <a href="the-line/duplex">Duplex</a>
+      <a href="the-line/amenities">Amenities</a>
+      <a href="the-line/location">Location</a>
     </div>
     <div class="nav-cta">
-      <a href="#enquire" class="btn">Book a Site Visit</a>
+      <a href="the-line/contact-us" class="btn">Book a Site Visit</a>
       <button class="burger" id="burger" aria-label="Menu" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())"><span></span><span></span></button>
     </div>
   </div>
@@ -30,9 +30,9 @@
     <h1 class="rv d1"><span class="the">the</span>LINE</h1>
     <p class="tag rv d2">Live where the city is headed next.</p>
     <div class="hero-actions rv d3">
-      <a href="#enquire" class="btn solid">Download Brochure
+      <a href="the-line/contact-us" class="btn solid">Download Brochure
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg></a>
-      <a href="#residences" class="btn">Explore Residences</a>
+      <a href="the-line/residences" class="btn">Explore Residences</a>
     </div>
     <div class="hero-stats rv d3">
       <div><strong data-count="5.58" data-dec="2">0</strong><span>Acres</span></div>
@@ -50,7 +50,7 @@
 </div></div>
 
 <!-- WHY -->
-<section class="why" id="why">
+<section class="why" id="overview">
   <div class="wrap grid">
     <div class="frame rv" aria-label="Architectural impression">
       <img src="line/tower_image.png" alt="" width="1500" height="851" fetchpriority="high" decoding="async">
@@ -104,7 +104,7 @@
               <li><span>{{ spec[0] }}</span><span>{{ spec[1] }}</span></li>
             }
           </ul>
-          <a href="#enquire" class="btn">Request Floor Plans</a>
+          <a href="the-line/contact-us" class="btn">Request Floor Plans</a>
         </div>
       </div>
     </div>
@@ -228,7 +228,7 @@
 </section>
 
 <!-- ENQUIRE -->
-<section class="enquire" id="enquire">
+<section class="enquire" id="contact-us">
   <div class="wrap enq-grid">
     <div>
       <div class="eyebrow rv">Enquire</div>
@@ -271,10 +271,10 @@
   <div class="wrap">
     <div class="ft">
       <div>
-        <a href="#top" class="logo" style="margin-bottom:24px"><strong>THE LINE</strong><span>A Terminus Project</span></a>
+        <a href="the-line" class="logo" style="margin-bottom:24px"><strong>THE LINE</strong><span>A Terminus Project</span></a>
         <p style="max-width:340px">High-rise residences and duplex homes in Kokapet–Narsingi, Hyderabad.</p>
       </div>
-      <div><h6>Explore</h6><a href="#why">The Project</a><a href="#residences">Residences</a><a href="#duplex">Duplex</a><a href="#amenities">Amenities</a><a href="#location">Location</a></div>
+      <div><h6>Explore</h6><a href="the-line/overview">The Project</a><a href="the-line/residences">Residences</a><a href="the-line/duplex">Duplex</a><a href="the-line/amenities">Amenities</a><a href="the-line/location">Location</a></div>
       <div><h6>Visit</h6><p>Shankarpalli – Hyderabad Rd,<br>Narsingi, Kokapet,<br>Hyderabad, Telangana</p></div>
     </div>
     <div class="legal">
@@ -288,6 +288,6 @@
   </div>
 </footer>
 
-<div class="mbar"><a href="tel:+919030515871">Call</a><a class="wa" [href]="waHref" target="_blank" rel="noopener">WhatsApp</a><a href="#enquire">Enquire</a></div>
+<div class="mbar"><a href="tel:+919030515871">Call</a><a class="wa" [href]="waHref" target="_blank" rel="noopener">WhatsApp</a><a href="the-line/contact-us">Enquire</a></div>
 
 <app-whatsapp project="The Line" />

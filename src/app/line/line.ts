@@ -3,6 +3,7 @@ import { VisitorTracking } from '../visitor-tracking';
 import { Router } from '@angular/router';
 import { Whatsapp, whatsappLink } from '../whatsapp/whatsapp';
 import { LeadStore } from '../lead-store';
+import { followPageLink } from '../sections';
 
 type ResKey = '2' | '3' ;
 type PinKey = 'orr' | 'kok' | 'gac' | 'air';
@@ -122,15 +123,9 @@ export class Line {
     this.scrolled.set(h.scrollTop > 40);
   }
 
-  /** In-page "#id" links: scroll within this route instead of navigating to "/#id" (base href). */
+  /** Links into this page ("the-line/amenities") change the section through the router; see sections.ts. */
   protected onAnchorClick(event: MouseEvent): void {
-    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
-    if (!link) return;
-    const target = this.host.nativeElement.querySelector(link.getAttribute('href')!);
-    if (!target) return;
-    event.preventDefault();
-    this.menuOpen.set(false);
-    target.scrollIntoView();
+    if (followPageLink(event, '/the-line', this.router)) this.menuOpen.set(false);
   }
 
   protected selectTab(key: ResKey): void {

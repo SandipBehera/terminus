@@ -1,20 +1,20 @@
 <!-- NAV -->
 <nav [class.solid]="scrolled() || menuOpen()">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="The Pointe — home">
+    <a href="the-pointe" class="logo" aria-label="The Pointe — home">
       <img src="pointe_logo.jpeg" alt="The Pointe" width="100%" height="50" decoding="async"/>
     </a>
     <div class="links" [class.open]="menuOpen()">
-      <a href="#overview">Overview</a>
-      <a href="#villas">Villas</a>
-      <a href="#floor-plans">Floor Plans</a>
-      <a href="#amenities">Amenities</a>
-      <a href="#master-plan">Master Plan</a>
-      <a href="#location">Location</a>
-      <a href="#specifications">Specifications</a>
+      <a href="the-pointe/overview">Overview</a>
+      <a href="the-pointe/villas">Villas</a>
+      <a href="the-pointe/floor-plans">Floor Plans</a>
+      <a href="the-pointe/amenities">Amenities</a>
+      <a href="the-pointe/master-plan">Master Plan</a>
+      <a href="the-pointe/location">Location</a>
+      <a href="the-pointe/specifications">Specifications</a>
     </div>
     <div class="nav-cta">
-      <a href="#enquire" class="btn solid">Enquire</a>
+      <a href="the-pointe/contact-us" class="btn solid">Enquire</a>
       <button type="button" class="burger" aria-label="Menu" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())"><span></span><span></span></button>
     </div>
   </div>
@@ -29,8 +29,8 @@
     <p class="eyebrow light rv">Luxury villas in Gollur, Hyderabad</p>
     <h1 class="rv d1">Journey to <b>Perfection</b></h1>
     <div class="hero-actions rv d2">
-      <a href="#enquire" class="btn solid">Book a Site Visit</a>
-      <a href="#floor-plans" class="btn ghost">View Floor Plans</a>
+      <a href="the-pointe/contact-us" class="btn solid">Book a Site Visit</a>
+      <a href="the-pointe/floor-plans" class="btn ghost">View Floor Plans</a>
     </div>
   </div>
   <div class="hero-strip rv d3">
@@ -295,7 +295,7 @@
 </section>
 
 <!-- ENQUIRE -->
-<section class="enquire" id="enquire">
+<section class="enquire" id="contact-us">
   <div class="wrap enq-grid">
     <div>
       <p class="eyebrow rv">Get in touch</p>
@@ -332,7 +332,7 @@
 
 <footer>
   <div class="wrap">
-    <a href="#top" class="logo">
+    <a href="the-pointe" class="logo">
       <strong>THE POIN<span class="t">T</span>E</strong>
       <span>A Terminus Project</span>
     </a>
@@ -346,7 +346,7 @@
   </div>
 </footer>
 
-<div class="mbar"><a [href]="phoneHref">Call</a><a class="wa" [href]="waHref" target="_blank" rel="noopener">WhatsApp</a><a href="#enquire">Enquire</a></div>
+<div class="mbar"><a [href]="phoneHref">Call</a><a class="wa" [href]="waHref" target="_blank" rel="noopener">WhatsApp</a><a href="the-pointe/contact-us">Enquire</a></div>
 
 <app-whatsapp project="The Pointe" />
 
