@@ -19,10 +19,10 @@ export const appConfig: ApplicationConfig = {
       [],
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
-    // the main site and each project's own site (the-line.keyonprop.com, …) have their own routes
+    // the main site and each project's own site (terminus-theline.keyonprop.com, …) have their own routes
     { provide: ROUTES, multi: true, useFactory: () => routesFor(inject(CURRENT_PROJECT)) },
     provideAppInitializer(() => inject(Seo).init()),
-    // section URLs (e.g. the-pointe.keyonprop.com/villas) scroll to their section
+    // section URLs (e.g. terminus-thepointe.keyonprop.com/villas) scroll to their section
     provideAppInitializer(() => inject(SectionScroller).init()),
   ],
 };

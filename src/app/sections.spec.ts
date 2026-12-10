@@ -51,10 +51,10 @@ describe('a project on its own site', () => {
     expect(TestBed.inject(Title).getTitle()).toBe('Villas — The Pointe | Terminus');
     expect(meta('description')).toContain('Villas at The Pointe');
     expect(meta('keywords')).toContain('The Pointe villas');
-    expect(canonical()).toBe('https://the-pointe.keyonprop.com/villas');
+    expect(canonical()).toBe('https://terminus-thepointe.keyonprop.com/villas');
     expect(jsonLd('seo-breadcrumb').itemListElement.map((c: { item: string }) => c.item)).toEqual([
-      'https://the-pointe.keyonprop.com/',
-      'https://the-pointe.keyonprop.com/villas',
+      'https://terminus-thepointe.keyonprop.com/',
+      'https://terminus-thepointe.keyonprop.com/villas',
     ]);
 
     // moving to another section keeps the same page (no re-render, form input kept)
@@ -66,9 +66,9 @@ describe('a project on its own site', () => {
     serveSite('the-line');
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/', Line);
-    expect(canonical()).toBe('https://the-line.keyonprop.com/');
+    expect(canonical()).toBe('https://terminus-theline.keyonprop.com/');
     expect(head().querySelector('#seo-breadcrumb')).toBeNull();
-    expect(jsonLd('seo-site')['@graph'][0].url).toBe('https://the-line.keyonprop.com/');
+    expect(jsonLd('seo-site')['@graph'][0].url).toBe('https://terminus-theline.keyonprop.com/');
     await harness.navigateByUrl('/nope', Line);
     await harness.navigateByUrl('/thank-you?project=the-line');
     expect(meta('robots')).toBe('noindex, nofollow');
@@ -91,8 +91,8 @@ describe('the main site', () => {
     await harness.navigateByUrl('/', Home);
     expect(canonical()).toBe('https://terminus-group.keyonprop.com/');
     expect(jsonLd('seo-site')['@graph'][1].itemListElement.map((l: { url: string }) => l.url)).toEqual([
-      'https://the-line.keyonprop.com/',
-      'https://the-pointe.keyonprop.com/',
+      'https://terminus-theline.keyonprop.com/',
+      'https://terminus-thepointe.keyonprop.com/',
     ]);
   });
 

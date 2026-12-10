@@ -3,9 +3,9 @@ import { DOCUMENT, InjectionToken, inject } from '@angular/core';
 /**
  * One build serves three sites, told apart by the address it was opened at:
  *   terminus-group.keyonprop.com   the Terminus home page
- *   the-line.keyonprop.com         The Line   (/amenities, /contact-us, …)
- *   the-pointe.keyonprop.com       The Pointe (/villas, /contact-us, …)
- * Locally, http://the-line.localhost:4200 and http://the-pointe.localhost:4200 open the project sites.
+ *   terminus-theline.keyonprop.com     The Line   (/amenities, /contact-us, …)
+ *   terminus-thepointe.keyonprop.com   The Pointe (/villas, /contact-us, …)
+ * Locally, http://terminus-theline.localhost:4200 and http://terminus-thepointe.localhost:4200 open the project sites.
  */
 export type ProjectKey = 'the-line' | 'the-pointe';
 
@@ -18,19 +18,25 @@ export const PROJECT_NAMES: Record<ProjectKey, string> = {
 
 export const SITE_NAME = 'Terminus';
 
+/** The subdomain each project's site is served at. */
+const SUBDOMAINS: Record<ProjectKey, string> = {
+  'the-line': 'terminus-theline',
+  'the-pointe': 'terminus-thepointe',
+};
+
 /** Production address of each site. */
 const ORIGINS = {
   main: 'https://terminus-group.keyonprop.com',
-  'the-line': 'https://the-line.keyonprop.com',
-  'the-pointe': 'https://the-pointe.keyonprop.com',
+  'the-line': `https://${SUBDOMAINS['the-line']}.keyonprop.com`,
+  'the-pointe': `https://${SUBDOMAINS['the-pointe']}.keyonprop.com`,
 } as const;
 
 /**
- * The project a host serves ("the-line.keyonprop.com", "the-line.localhost" → 'the-line').
+ * The project a host serves ("terminus-theline.keyonprop.com", "terminus-theline.localhost" → 'the-line').
  * Every other host, Amplify preview URLs included, is the main Terminus site (undefined).
  */
 export function projectForHost(hostname: string): ProjectKey | undefined {
-  return PROJECT_KEYS.find((p) => hostname.startsWith(p + '.'));
+  return PROJECT_KEYS.find((p) => hostname.startsWith(SUBDOMAINS[p] + '.'));
 }
 
 /** Production address of a site (undefined: the main site), for canonical URLs and structured data. */
@@ -44,7 +50,7 @@ export function canonicalOrigin(project: ProjectKey | undefined): string {
  */
 export function siteOrigin(project: ProjectKey | undefined, here: Pick<Location, 'hostname' | 'protocol' | 'port'>): string {
   if (here.hostname === 'localhost' || here.hostname.endsWith('.localhost')) {
-    return `${here.protocol}//${project ? project + '.' : ''}localhost${here.port ? ':' + here.port : ''}`;
+    return `${here.protocol}//${project ? SUBDOMAINS[project] + '.' : ''}localhost${here.port ? ':' + here.port : ''}`;
   }
   return canonicalOrigin(project);
 }

@@ -57,7 +57,7 @@ const THANK_YOU: Route = {
 
 /**
  * The old project addresses (/the-line, /the-pointe/villas, …) move to the project's own site,
- * keeping the rest of the address: /the-pointe/villas → the-pointe.keyonprop.com/villas.
+ * keeping the rest of the address: /the-pointe/villas → terminus-thepointe.keyonprop.com/villas.
  */
 function moveToProjectSite(project: ProjectKey): Route {
   return {
