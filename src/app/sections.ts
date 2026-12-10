@@ -2,6 +2,7 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Router, Routes, Scroll } from '@angular/router';
 import { filter } from 'rxjs';
 import { SeoData } from './seo';
+import { ProjectKey } from './site';
 
 /** A part of a project page that has its own URL: /<project>/<path> scrolls to the element with id <path>. */
 export interface Section {
@@ -102,6 +103,11 @@ export const POINTE_SECTIONS: Section[] = [
   },
 ];
 
+export const SECTIONS: Record<ProjectKey, Section[]> = {
+  'the-line': LINE_SECTIONS,
+  'the-pointe': POINTE_SECTIONS,
+};
+
 /**
  * Child routes for a project page, one per section: each has its own title and description
  * (so search engines can list it as a sitelink) and shows the same page, scrolled to the section.
@@ -117,14 +123,14 @@ export function sectionRoutes(project: string, sections: Section[]): Routes {
 }
 
 /**
- * Click handler for a project page: links into the page itself ("the-line/amenities", "the-line")
- * go through the router instead of reloading the app. Returns true when it handled the click.
+ * Click handler for a project page, which is the root of its own site: links into the page itself
+ * ("amenities", "/") go through the router instead of reloading the app. Returns true when it handled the click.
  */
-export function followPageLink(event: MouseEvent, pagePath: string, router: Router): boolean {
+export function followPageLink(event: MouseEvent, sections: Section[], router: Router): boolean {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
   const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
   if (!link || link.target || link.origin !== location.origin) return false;
-  if (link.pathname !== pagePath && !link.pathname.startsWith(pagePath + '/')) return false;
+  if (link.pathname !== '/' && !sections.some((s) => link.pathname === '/' + s.path)) return false;
   event.preventDefault();
   void router.navigateByUrl(link.pathname + link.hash);
   return true;

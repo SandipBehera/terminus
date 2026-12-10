@@ -3,7 +3,7 @@ import { VisitorTracking } from '../visitor-tracking';
 import { Router } from '@angular/router';
 import { Whatsapp, whatsappLink } from '../whatsapp/whatsapp';
 import { LeadStore } from '../lead-store';
-import { followPageLink } from '../sections';
+import { POINTE_SECTIONS, followPageLink } from '../sections';
 
 type Facing = 'East' | 'West' | 'North';
 type Interest = 'visit' | 'brochure' | 'plans';
@@ -290,9 +290,9 @@ export class Point {
     this.scrolled.set(document.documentElement.scrollTop > 40);
   }
 
-  /** Links into this page ("the-pointe/villas") change the section through the router; see sections.ts. */
+  /** Links into this page ("villas") change the section through the router; see sections.ts. */
   protected onAnchorClick(event: MouseEvent): void {
-    if (followPageLink(event, '/the-pointe', this.router)) this.menuOpen.set(false);
+    if (followPageLink(event, POINTE_SECTIONS, this.router)) this.menuOpen.set(false);
   }
 
   protected submit(event: Event): void {

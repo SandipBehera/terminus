@@ -3,7 +3,7 @@
 }
 
 <header class="brand">
-  <a routerLink="/" class="mark"><b>T</b>ERMINUS</a>
+  <a [href]="home" class="mark"><b>T</b>ERMINUS</a>
   <span class="sub">The Finest</span>
 </header>
 
@@ -20,8 +20,8 @@
 
   <div class="actions">
     @if (project) {
-      <a class="btn solid" [routerLink]="project.link">Back to {{ project.name }}</a>
+      <a class="btn solid" [href]="project.link">Back to {{ project.name }}</a>
     }
-    <a class="btn" routerLink="/">Explore all projects</a>
+    <a class="btn" [href]="home">Explore all projects</a>
   </div>
 </main>

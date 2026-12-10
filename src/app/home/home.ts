@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { VisitorTracking } from '../visitor-tracking';
+import { linkToSite } from '../site';
 
 interface Project {
+  /** The project's own site. */
   link: string;
   name: string;
   kind: string;
@@ -22,7 +24,7 @@ interface Project {
 export class Home {
   protected readonly projects: Project[] = [
     {
-      link: '/the-line',
+      link: linkToSite('the-line'),
       name: 'The Line',
       kind: 'High-rise residences',
       location: 'Kokapet · Narsingi, Hyderabad',
@@ -32,7 +34,7 @@ export class Home {
       position: '72% center',
     },
     {
-      link: '/the-pointe',
+      link: linkToSite('the-pointe'),
       name: 'The Pointe',
       kind: 'Luxury villas',
       location: 'Gollur, Hyderabad',

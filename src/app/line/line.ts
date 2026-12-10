@@ -3,7 +3,7 @@ import { VisitorTracking } from '../visitor-tracking';
 import { Router } from '@angular/router';
 import { Whatsapp, whatsappLink } from '../whatsapp/whatsapp';
 import { LeadStore } from '../lead-store';
-import { followPageLink } from '../sections';
+import { LINE_SECTIONS, followPageLink } from '../sections';
 
 type ResKey = '2' | '3' ;
 type PinKey = 'orr' | 'kok' | 'gac' | 'air';
@@ -123,9 +123,9 @@ export class Line {
     this.scrolled.set(h.scrollTop > 40);
   }
 
-  /** Links into this page ("the-line/amenities") change the section through the router; see sections.ts. */
+  /** Links into this page ("amenities") change the section through the router; see sections.ts. */
   protected onAnchorClick(event: MouseEvent): void {
-    if (followPageLink(event, '/the-line', this.router)) this.menuOpen.set(false);
+    if (followPageLink(event, LINE_SECTIONS, this.router)) this.menuOpen.set(false);
   }
 
   protected selectTab(key: ResKey): void {

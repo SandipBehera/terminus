@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  One sitemap for all three sites: the Terminus home page and The Line and The Pointe on their own
+  subdomains. Every site serves the same robots.txt, whose Sitemap line points here, which lets search
+  engines accept each subdomain's URLs from this file.
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://terminus-group.keyonprop.com/</loc>
@@ -6,87 +11,87 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-line</loc>
+    <loc>https://the-line.keyonprop.com/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-line/overview</loc>
+    <loc>https://the-line.keyonprop.com/overview</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-line/residences</loc>
+    <loc>https://the-line.keyonprop.com/residences</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-line/duplex</loc>
+    <loc>https://the-line.keyonprop.com/duplex</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-line/amenities</loc>
+    <loc>https://the-line.keyonprop.com/amenities</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-line/location</loc>
+    <loc>https://the-line.keyonprop.com/location</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-line/developer</loc>
+    <loc>https://the-line.keyonprop.com/developer</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-line/contact-us</loc>
+    <loc>https://the-line.keyonprop.com/contact-us</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-pointe</loc>
+    <loc>https://the-pointe.keyonprop.com/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-pointe/overview</loc>
+    <loc>https://the-pointe.keyonprop.com/overview</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-pointe/villas</loc>
+    <loc>https://the-pointe.keyonprop.com/villas</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-pointe/floor-plans</loc>
+    <loc>https://the-pointe.keyonprop.com/floor-plans</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-pointe/amenities</loc>
+    <loc>https://the-pointe.keyonprop.com/amenities</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-pointe/master-plan</loc>
+    <loc>https://the-pointe.keyonprop.com/master-plan</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-pointe/location</loc>
+    <loc>https://the-pointe.keyonprop.com/location</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-pointe/specifications</loc>
+    <loc>https://the-pointe.keyonprop.com/specifications</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terminus-group.keyonprop.com/the-pointe/contact-us</loc>
+    <loc>https://the-pointe.keyonprop.com/contact-us</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>

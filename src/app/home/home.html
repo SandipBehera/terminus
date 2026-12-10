@@ -7,7 +7,7 @@
 <main class="projects">
   <h1 class="visually-hidden">Terminus projects</h1>
   @for (p of projects; track p.link; let i = $index) {
-    <a class="project" [routerLink]="p.link" [style.--d]="i * 0.15 + 's'">
+    <a class="project" [href]="p.link" [style.--d]="i * 0.15 + 's'">
       <img [src]="p.image" alt="" [style.object-position]="p.position" [attr.fetchpriority]="i === 0 ? 'high' : null">
       <div class="body">
         <span class="kind">{{ p.kind }}</span>
